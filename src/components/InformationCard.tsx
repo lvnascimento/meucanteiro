@@ -1,17 +1,19 @@
 import { COLORS } from "@/constants/colors";
+import { Cultivar } from "@/model/Cultivar";
+import { useRouter } from "expo-router";
 import { ReactNode } from "react";
-import { StyleSheet, useWindowDimensions, View } from "react-native";
+import { StyleSheet, Text, useWindowDimensions, View } from "react-native";
+import { useApplicationContext } from "./ApplicationContext";
 import { ClickableTermText } from "./ClickableTermText";
 import { NormalText } from "./NormalText";
-import { StrongText } from "./StrongText";
 
 // Props aceitas pelo componente InformationCard.
 // - name: nome/identificação do perfil (exibido no cabeçalho do card).
-// - cultivarNames: lista de nomes de cultivares.
+// - cultivars: lista de cultivares.
 // - children: conteúdo do card.
 interface InformationCardProps {
     name: string,
-    cultivarNames: string;
+    cultivars: Cultivar[];
     children: ReactNode;
 }
 
@@ -63,14 +65,30 @@ const styles = StyleSheet.create({
         flex: 1,        // ocupa só o espaço restante da linha
         flexShrink: 1,  // permite encolher e o texto quebrar linha
     },
+
+    cultivarItem: {
+        fontWeight: 'bold',
+        fontSize: ITEM_TEXT_SIZE,
+        textDecorationLine: 'underline',
+    },
 });
 
-export function InformationCard({name, cultivarNames, children }: InformationCardProps) {
+export function InformationCard({name, cultivars, children }: InformationCardProps) {
     // Obtém a largura da tela para calcular dinamicamente a largura do card.
     const { width: screenWidth } = useWindowDimensions();
     
     // Calcula a largura do card descontando a margem horizontal definida.
     const cardWidth = (screenWidth - CARD_HORIZONTAL_MARGIN);
+
+    const { setSelectedCultivar } = useApplicationContext();
+
+    const router = useRouter();
+
+    // Guarda o cultivar (nome e recurso) no contexto e abre a nova tela.
+    const handleCultivarPress = (cultivar: Cultivar) => {
+        setSelectedCultivar(cultivar);
+        router.push("/cultivarDetails"); // rota da nova tela
+    };
 
     return (
         <View style={[styles.cardContainer, {width:cardWidth}]}>
@@ -80,9 +98,22 @@ export function InformationCard({name, cultivarNames, children }: InformationCar
                     <NormalText size={LABEL_TEXT_SIZE} style={styles.label}>PERFIL {name}</NormalText>
                 </View>
                 <View style={styles.cultivarsContainer}>
+                    {cultivars.length > 0 &&
                     <ClickableTermText label="Cultivar" size={ITEM_TEXT_SIZE}>
-                        Cultivares: <StrongText>{cultivarNames}</StrongText>
-                    </ClickableTermText>
+                        Cultivares: <Text style={{paddingLeft: 20}}></Text> 
+                        {cultivars.map((cultivar, index) => (
+                            <Text key={`${cultivar.name}-${index}`}>
+                                <Text
+                                    style={styles.cultivarItem}
+                                    onPress={() => handleCultivarPress(cultivar)}
+                                    accessibilityRole="link"
+                                >
+                                    {cultivar.name}
+                                </Text>
+                                {index < cultivars.length - 1 ? ", " : ""}
+                            </Text>
+                        ))}
+                    </ClickableTermText> }
                 </View>
             </View>
 

@@ -42,6 +42,7 @@ export default function RootLayout() {
           <Stack.Screen name="index" />
           <Stack.Screen name="productDetails" />
           <Stack.Screen name="search" />
+          <Stack.Screen name="cultivarDetails" />
         </Stack>
     </ApplicationContextProvider>
   );

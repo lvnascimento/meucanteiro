@@ -9,9 +9,9 @@ export class CultivarInfo {
     preferences: CultivarPreferenceSignature;
     plantingInfo: CultivarPlantingSignature;
     management: Management[]; 
-    harvest: Harvest;
+    harvest: Harvest[];
 
-    constructor(description: Cultivar, preferences: CultivarPreferenceSignature, plantingInfo: CultivarPlantingSignature, management: Management[], harvest: Harvest) {
+    constructor(description: Cultivar, preferences: CultivarPreferenceSignature, plantingInfo: CultivarPlantingSignature, management: Management[], harvest: Harvest[]) {
         this.description = description;
         this.preferences = preferences;
         this.plantingInfo = plantingInfo;

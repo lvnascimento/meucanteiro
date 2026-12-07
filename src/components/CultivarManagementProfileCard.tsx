@@ -1,5 +1,4 @@
 import { ManagementProfile } from "@/model/ManagementProfile";
-import { useMemo } from "react";
 import { StyleSheet, View } from "react-native";
 import { InformationCard } from "./InformationCard";
 import { NormalText } from "./NormalText";
@@ -49,18 +48,12 @@ function ColumnsHeader() {
 }
 
 export function CultivarManagementProfileCard({ name, profile }: CultivarManagementProfileCardProps) {
-    // Junta os nomes das cultivares em uma string ("A, B, C").
-    // useMemo evita recalcular a cada render; só recalcula se a lista de cultivares mudar.
-    const cultivarNames = useMemo(
-        () => profile.cultivars.map((c) => c.name).join(", "),
-        [profile.cultivars],
-    );
-
+    
     // Índice do último manejo, usado para não desenhar a linha divisória após ele
     const lastIndex = profile.managements.length - 1;
 
     return (
-        <InformationCard name={name} cultivarNames={cultivarNames}>
+        <InformationCard name={name} cultivars={profile.cultivars}>
             <ColumnsHeader />
 
             {/* Uma linha (duas colunas) para cada manejo */}

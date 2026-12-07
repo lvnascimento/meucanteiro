@@ -118,13 +118,6 @@ function joinTimesToHarvest(harvests: Harvest[]): string {
  * Envolvido em memo para evitar re-renderizações quando as props não mudam.
  */
 export const CultivarHarvestProfileCard = memo(function CultivarHarvestProfileCard({ name, profile }: CultivarHarvestProfileCardProps) {
-    // Junta os nomes dos cultivares em uma string ("A, B, C").
-    // useMemo evita recalcular a cada render; só recalcula se a lista de cultivares mudar.
-    const cultivarNames = useMemo(
-        () => profile.cultivars.map((c) => c.name).join(", "),
-        [profile.cultivars],
-    );
-
     // Texto com os tempos de colheita; só recalcula se a lista de colheitas mudar.
     const timesToHarvest = useMemo(
         () => joinTimesToHarvest(profile.harvests),
@@ -132,7 +125,7 @@ export const CultivarHarvestProfileCard = memo(function CultivarHarvestProfileCa
     );
 
     return (
-        <InformationCard name={name} cultivarNames={cultivarNames}>
+        <InformationCard name={name} cultivars={profile.cultivars}>
             {/* Linha 1: tempo médio para colheita */}
             <View style={styles.line}>
                 <PreferenceItem

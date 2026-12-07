@@ -112,7 +112,7 @@ export abstract class DAO {
 
     // Busca informações sobre um cultivar regionalizadas para um estado (localização). 
     // O resultado (ou erro) é entregue de forma assíncrona através do `listener`.
-    static queryCultivarsByResourceAndState(cultivar: Cultivar, location: UserLocation, listener: APIListener<CultivarInfo>): void {
+    static queryCultivarsByResourceAndState(cultivar: Cultivar | null, location: UserLocation, listener: APIListener<CultivarInfo>): void {
         const resource = cultivar?.resource.split('#').pop();
 
         // Monta a URL da requisição, codificando o nome do estado para uso seguro na URL.

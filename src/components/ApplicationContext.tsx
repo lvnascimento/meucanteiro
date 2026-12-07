@@ -1,3 +1,4 @@
+import { Cultivar } from '@/model/Cultivar';
 import { Product } from '@/model/Product';
 import { DateUtil } from '@/utils/DateUtil';
 import { ILocationListener } from "@/utils/ILocationListener";
@@ -17,6 +18,8 @@ interface AppContextType {
     setLocation: React.Dispatch<React.SetStateAction<UserLocation>>;
     selectedProduct: Product | null;
     setSelectedProduct: React.Dispatch<React.SetStateAction<Product | null>>;
+    selectedCultivar: Cultivar | null;
+    setSelectedCultivar: React.Dispatch<React.SetStateAction<Cultivar | null>>;
 }
 
 // Cria o Contexto do React, inicialmente sem valor (undefined),
@@ -40,6 +43,9 @@ export const ApplicationContextProvider = ({ children }: AppContextProps) => {
 
   // Produto atualmente selecionado na tela principal do aplicativo.
   const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
+
+  // Cultivar atualmente selecionado na tela de detalhes de um produto.
+  const [selectedCultivar, setSelectedCultivar] = useState<Cultivar | null>(null);
 
   // Estado que controla se a aplicação ainda está carregando a localização,
   // usado para exibir o indicador de carregamento (LoadingIndicator).
@@ -89,7 +95,7 @@ export const ApplicationContextProvider = ({ children }: AppContextProps) => {
   // Após o carregamento, renderiza o Provider disponibilizando os valores do contexto
   // (mês, localização, produto selecionado e seus respectivos setters) para todos os componentes filhos.
   return (
-    <ApplicationContext.Provider value={{ month, setMonth, location, setLocation, selectedProduct, setSelectedProduct }}>
+    <ApplicationContext.Provider value={{ month, setMonth, location, setLocation, selectedProduct, setSelectedProduct, selectedCultivar, setSelectedCultivar }}>
       {children}
       {isLoading && (
         <View style={StyleSheet.absoluteFill}>

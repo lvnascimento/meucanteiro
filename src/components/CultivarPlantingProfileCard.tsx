@@ -7,7 +7,7 @@ import { practiceFromJSON } from "@/model/practiceFactory";
 import { Quantity } from "@/model/Quantity";
 import { SeedlingTransplanting } from "@/model/SeedlingTransplanting";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
-import { ComponentProps, useMemo } from "react";
+import { ComponentProps } from "react";
 import { StyleSheet, View } from "react-native";
 import { InformationCard } from "./InformationCard";
 import { NormalText } from "./NormalText";
@@ -170,17 +170,11 @@ function PracticeAlternatives({ alternatives }: { alternatives?: ManagementPract
  * 4. As práticas de manejo (se houver), com alternativas de fertilizantes
  */
 export function CultivarPlantingProfileCard({ name, profile }: CultivarPlantingProfileCardProps) {
-    // Junta os nomes das cultivares em um texto ("A, B, C").
-    // O useMemo evita refazer o map/join a cada render, a menos que a lista mude.
-    const cultivarNames = useMemo(
-        () => profile.cultivars.map((c) => c.name).join(", "),
-        [profile.cultivars],
-    );
     // Desestrutura só o que será usado da assinatura de plantio
     const { methods, practices, monthsToPlant, plantSpacing, rowSpacing } = profile.plantingInfo;
 
     return (
-        <InformationCard name={name} cultivarNames={cultivarNames}>
+        <InformationCard name={name} cultivars={profile.cultivars}>
             {/* Época de plantio: o calendário entra como filho do PreferenceItem,
                 por isso o `value` fica vazio */}
             <View style={styles.line}>

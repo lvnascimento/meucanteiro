@@ -32,12 +32,8 @@ const styles = StyleSheet.create({
 // Envolvido em memo para evitar re-renderizações desnecessárias quando as props não mudam.
 export const CultivarPrefProfileCard = memo(function CultivarPrefProfileCard({name, profile }: CultivarPrefProfileCardProps) {
      
-    // Monta uma string com os nomes de todos os cultivares associados a este perfil,
-    // separados por vírgula.
-    const cultivarNames = profile.cultivars.map((c) => c.name).join(', ');
-
     return (
-        <InformationCard name={name} cultivarNames={cultivarNames}>
+        <InformationCard name={name} cultivars={profile.cultivars}>
             {/* Linha 1: preferências de luminosidade e água */}
             <View style={styles.line}>
                 <PreferenceItem 
