@@ -124,6 +124,12 @@ export const CultivarHarvestProfileCard = memo(function CultivarHarvestProfileCa
         [profile.harvests],
     );
 
+    let hasConditions: boolean = false;    
+    profile.harvests.forEach((h) => {
+        if(h.conditions.length > 0)
+            hasConditions = true;
+    });
+
     return (
         <InformationCard name={name} cultivars={profile.cultivars}>
             {/* Linha 1: tempo médio para colheita */}
@@ -140,7 +146,7 @@ export const CultivarHarvestProfileCard = memo(function CultivarHarvestProfileCa
             {/* Linha 2: condições para colher, de todas as colheitas, uma por linha.
                 flatMap gera uma lista única (em vez de listas aninhadas), e a chave
                 combina o índice da colheita e o da condição para ser única. */}
-            <View style={styles.line}>
+            {hasConditions && <View style={styles.line}>
                 <PreferenceItem
                     icon={<DecorativeIcon name="leaf" />}
                     label="Condições para Colheita"
@@ -156,7 +162,7 @@ export const CultivarHarvestProfileCard = memo(function CultivarHarvestProfileCa
                         )),
                     )}
                 </PreferenceItem>
-            </View>
+            </View> }
 
             {/* Linha 3: descrição de como colher, uma por colheita */}
             <View style={[styles.line, styles.lastLine]}>

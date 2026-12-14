@@ -1,4 +1,6 @@
+import { ManagementPractice } from "@/model/ManagementPractice";
 import { ManagementProfile } from "@/model/ManagementProfile";
+import { practiceFromJSON } from "@/model/practiceFactory";
 import { StyleSheet, View } from "react-native";
 import { InformationCard } from "./InformationCard";
 import { NormalText } from "./NormalText";
@@ -43,6 +45,27 @@ function ColumnsHeader() {
             <View style={[styles.col, styles.colDivider]}>
                 <NormalText size={13}>O QUE FAZER</NormalText>
             </View>
+        </View>
+    );
+}
+
+/**
+ * Lista de alternativas de uma prática de adubação.
+ * Não renderiza nada se a lista for `undefined`, `null` ou vazia.
+ */
+function PracticeAlternatives({ alternatives }: { alternatives?: ManagementPractice[] | null }) {
+    // `?.length` cobre null/undefined; `!0` é true, então lista vazia também sai aqui
+    if (!alternatives?.length) return null;
+
+    return (
+        <View>
+            <NormalText size={15}>Alternativas:</NormalText>
+            {alternatives.map((alt, index) => (
+                <NormalText key={index} size={15}>
+                    {/* \u2022 é o caractere de marcador (•). Ex.: "• Esterco (2 kg)" */}
+                    {"\u2022"}  {practiceFromJSON(alt).getShortDescription()}
+                </NormalText>
+            ))}
         </View>
     );
 }
@@ -99,6 +122,9 @@ export function CultivarManagementProfileCard({ name, profile }: CultivarManagem
                                 {/* Nome da prática em destaque e descrição logo abaixo */}
                                 <StrongText>{p.label}</StrongText>
                                 <NormalText size={15}>{p.description}</NormalText>
+                                <PracticeAlternatives
+                                    alternatives={p.alternatives}
+                                />
                             </View>
                         ))}
                     </View>

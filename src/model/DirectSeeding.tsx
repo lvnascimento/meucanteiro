@@ -13,6 +13,8 @@ import { QuantityInterval } from "./QuantityInterval";
  */
 export class DirectSeeding extends PlantingMethod {
     constructor(
+        // Descrição de como plantar
+        readonly description: string | null,
         // Profundidade da cova, como intervalo (ex.: de 2 a 3 cm)
         readonly depth: QuantityInterval | null,
         // Diâmetro da cova, como valor único (ex.: 10 cm)
@@ -51,6 +53,9 @@ export class DirectSeeding extends PlantingMethod {
         // O join com " e " funciona para 1 ou 2 partes: "profundidade de X" ou "profundidade de X e diâmetro de Y".
         if (holeParts.length > 0) {
             lines.push(`Cova com ${holeParts.join(" e ")}.`);
+        }
+        if (ds.description != null) {
+            lines.push(ds.description);
         }
         if (ds.timeToGerminate != null) {
             lines.push(`${QuantityInterval.describe(ds.timeToGerminate)} para germinar.`);

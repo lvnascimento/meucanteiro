@@ -1,6 +1,6 @@
 import { FertilizerItem } from "./FertilizerItem";
 import { ManagementPractice } from "./ManagementPractice";
-import { Quantity } from "./Quantity";
+import { QuantityInterval } from "./QuantityInterval";
 
 /**
  * Prática de manejo específica para adubação.
@@ -30,6 +30,6 @@ export class FertilizationPractice extends ManagementPractice {
      * Retorna uma descrição curta desta prática de manejo.
      */
     getShortDescription(): string {
-        return this.items.map((item, index) => (item.fertilizerName + "(" + Quantity.describe(item.quantity) + ")")).join(" + ");
+        return this.items.map((item, index) => (item.fertilizerName + "(" + QuantityInterval.describe(item.quantity) + ")")).join(" + ");
     }
 }

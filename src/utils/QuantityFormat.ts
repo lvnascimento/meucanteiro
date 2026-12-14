@@ -6,6 +6,7 @@ const TIME_UNIT_LABELS: Record<string, { one: string; other: string }> = {
     week: { one: "semana", other: "semanas" },
     month: { one: "mês", other: "meses" },
     year: { one: "ano", other: "anos" },
+    cs: {one: "colher de sopa", other: "colheres de sopa"},
 };
 
 // Formatador de números no padrão brasileiro (ex.: 1500,5 → "1.500,5").

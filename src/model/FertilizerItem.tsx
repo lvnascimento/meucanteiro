@@ -1,4 +1,4 @@
-import { Quantity } from "./Quantity";
+import { QuantityInterval } from "./QuantityInterval";
 
 /**
  * Item de fertilizante: um fertilizante específico acompanhado
@@ -13,13 +13,13 @@ export class FertilizerItem {
     fertilizerName: string;
 
     // Quantidade recomendada, com valor e unidade (ex.: 2 kg)
-    quantity: Quantity;
+    quantity: QuantityInterval;
 
     /**
      * @param fertilizerName - Nome do fertilizante
      * @param quantity - Quantidade recomendada
      */
-    constructor(fertilizerName: string, quantity: Quantity) {
+    constructor(fertilizerName: string, quantity: QuantityInterval) {
         this.fertilizerName = fertilizerName;
         this.quantity = quantity;
     }
